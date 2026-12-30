@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
+import { ABES_WORK_BRANCHES, ABES_WORK_2ND_YEAR } from '../data/abesSyllabus.js';
 
 export function SubjectModal({ open, initialSubject = null, defaultReq = 75, onClose, onSave }) {
   const isEdit = Boolean(initialSubject);
@@ -9,6 +10,7 @@ export function SubjectModal({ open, initialSubject = null, defaultReq = 75, onC
   const [initialAttended, setInitialAttended] = useState(0);
   const [initialMissed, setInitialMissed] = useState(0);
   const [initialCancelled, setInitialCancelled] = useState(0);
+  const [presetBranch, setPresetBranch] = useState('CSE');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -105,6 +107,53 @@ export function SubjectModal({ open, initialSubject = null, defaultReq = 75, onC
           {error && (
             <div className="rounded-[10px] border border-[#E47777]/30 bg-[#E47777]/10 px-3.5 py-2.5 text-xs text-[#E47777]">
               {error}
+            </div>
+          )}
+
+          {!isEdit && (
+            <div className="rounded-[10px] border border-white/[0.08] bg-black/30 backdrop-blur-md p-3">
+              <div className="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#C5A46D]">
+                  <Sparkles className="w-3 h-3" />
+                  abes.work · 2nd Year Theory
+                </span>
+                <div className="flex items-center gap-1 flex-wrap">
+                  {ABES_WORK_BRANCHES.map((branch) => (
+                    <button
+                      key={branch}
+                      type="button"
+                      onClick={() => setPresetBranch(branch)}
+                      className={`px-2 py-0.5 rounded-[6px] text-[10px] font-medium transition-colors ${
+                        presetBranch === branch
+                          ? 'bg-[#C5A46D] text-[#090909]'
+                          : 'text-[#929292] hover:text-[#F5F5F5] hover:bg-white/[0.05]'
+                      }`}
+                    >
+                      {branch}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 max-h-[96px] overflow-y-auto pr-1">
+                {ABES_WORK_2ND_YEAR[presetBranch].map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => {
+                      setSubjectCode(item.code);
+                      setSubjectName(item.name);
+                    }}
+                    className={`px-2.5 py-1 rounded-[7px] text-[11px] border transition-colors ${
+                      subjectCode === item.code
+                        ? 'border-[#C5A46D]/60 bg-[#C5A46D]/15 text-[#F5F5F5]'
+                        : 'border-white/[0.08] bg-white/[0.03] text-[#929292] hover:border-white/[0.18] hover:text-[#F5F5F5]'
+                    }`}
+                    title={`${item.code} · ${item.files} note file${item.files === 1 ? '' : 's'} on abes.work`}
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 

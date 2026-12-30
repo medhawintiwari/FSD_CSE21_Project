@@ -1,5 +1,11 @@
 import { Toaster, toast as sonnerToast } from 'sonner';
 
+const stableToast = {
+  success: (msg) => sonnerToast.success(msg),
+  error: (msg) => sonnerToast.error(msg),
+  info: (msg) => sonnerToast(msg),
+};
+
 export function ToastProvider({ children }) {
   return (
     <>
@@ -10,9 +16,9 @@ export function ToastProvider({ children }) {
         richColors={false}
         toastOptions={{
           style: {
-            background: 'rgba(22, 22, 22, 0.92)',
-            backdropFilter: 'blur(12px)',
-            border: '1px solid #2A2A2A',
+            background: 'rgba(18, 18, 18, 0.82)',
+            backdropFilter: 'blur(16px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
             color: '#F5F5F5',
             borderRadius: '12px',
             fontSize: '13px',
@@ -25,9 +31,5 @@ export function ToastProvider({ children }) {
 }
 
 export function useToast() {
-  return {
-    success: (msg) => sonnerToast.success(msg),
-    error: (msg) => sonnerToast.error(msg),
-    info: (msg) => sonnerToast(msg),
-  };
+  return stableToast;
 }

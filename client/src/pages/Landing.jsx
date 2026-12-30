@@ -87,10 +87,10 @@ export default function Landing() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="rounded-[12px] border border-[#242424] bg-[#161616] p-5">
                 <div className="flex items-center justify-between text-xs text-[#929292]">
-                  <span>CS301</span>
+                  <span>BCS301</span>
                   <span className="text-[#70C99A]">Safe</span>
                 </div>
-                <p className="mt-1 text-sm font-medium text-[#F5F5F5]">Operating Systems</p>
+                <p className="mt-1 text-sm font-medium text-[#F5F5F5]">Data Structures</p>
                 <p className="mt-4 text-3xl font-semibold tabular">85.0%</p>
                 <div className="mt-3 h-1.5 rounded-full bg-[#242424] overflow-hidden">
                   <div className="h-full w-[85%] rounded-full bg-[#70C99A]" />
@@ -102,10 +102,10 @@ export default function Landing() {
 
               <div className="rounded-[12px] border border-[#242424] bg-[#161616] p-5">
                 <div className="flex items-center justify-between text-xs text-[#929292]">
-                  <span>MA204</span>
+                  <span>BCS302</span>
                   <span className="text-[#C5A46D]">Warning</span>
                 </div>
-                <p className="mt-1 text-sm font-medium text-[#F5F5F5]">Discrete Mathematics</p>
+                <p className="mt-1 text-sm font-medium text-[#F5F5F5]">Computer Org &amp; Arch</p>
                 <p className="mt-4 text-3xl font-semibold tabular">76.2%</p>
                 <div className="mt-3 h-1.5 rounded-full bg-[#242424] overflow-hidden">
                   <div className="h-full w-[76.2%] rounded-full bg-[#C5A46D]" />
@@ -117,10 +117,10 @@ export default function Landing() {
 
               <div className="rounded-[12px] border border-[#242424] bg-[#161616] p-5">
                 <div className="flex items-center justify-between text-xs text-[#929292]">
-                  <span>EC210</span>
+                  <span>BCS303</span>
                   <span className="text-[#E47777]">Critical</span>
                 </div>
-                <p className="mt-1 text-sm font-medium text-[#F5F5F5]">Computer Networks</p>
+                <p className="mt-1 text-sm font-medium text-[#F5F5F5]">Discrete Structures (DSTL)</p>
                 <p className="mt-4 text-3xl font-semibold tabular">68.8%</p>
                 <div className="mt-3 h-1.5 rounded-full bg-[#242424] overflow-hidden">
                   <div className="h-full w-[68.8%] rounded-full bg-[#E47777]" />

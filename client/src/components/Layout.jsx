@@ -101,7 +101,7 @@ export function Layout() {
   return (
     <div className="min-h-screen bg-[#090909] ambient-glow text-[#F5F5F5] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-60 shrink-0 bg-[#111111] border-r border-[#1F1F1F] sticky top-0 h-screen">
+      <aside className="hidden lg:block w-60 shrink-0 bg-[#0E0E0E]/75 backdrop-blur-xl border-r border-white/[0.07] sticky top-0 h-screen">
         {SidebarContent}
       </aside>
 

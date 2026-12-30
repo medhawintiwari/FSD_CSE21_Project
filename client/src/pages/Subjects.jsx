@@ -97,12 +97,12 @@ export default function Subjects() {
       </div>
 
       {/* Controls */}
-      <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+      <div className="surface-card p-3 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
         <div className="relative max-w-xs w-full">
           <Search className="w-4 h-4 text-[#5F5F5F] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            className="input-field pl-10"
+            className="input-field pl-10 bg-black/30 border-white/[0.08]"
             placeholder="Search by name or code..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -113,10 +113,10 @@ export default function Subjects() {
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+              className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all backdrop-blur-md ${
                 filter === f.key
                   ? 'bg-[#F5F5F5] text-[#090909] border-[#F5F5F5]'
-                  : 'bg-[#111111] text-[#929292] border-[#262626] hover:text-[#F5F5F5]'
+                  : 'bg-white/[0.03] text-[#929292] border-white/[0.08] hover:text-[#F5F5F5] hover:bg-white/[0.07]'
               }`}
             >
               {f.label}
